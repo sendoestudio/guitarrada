@@ -486,7 +486,10 @@ func load_timeline(difficulty_index) -> void:
 	if  current_map.beats.size() == 0 && current_map.strong_beats.size() == 0:
 		return
 	#remind to copy the changes to the previous map
-	current_chart = current_map.charts[difficulty_index]
+	if difficulty_index in current_map.charts:
+		current_chart = current_map.charts[difficulty_index]
+	else:
+		current_chart = null
 	
 	if current_chart == null:
 		var new_chart : Chart = Chart.new()
@@ -690,7 +693,7 @@ func _save_map_to_file(path : String) -> void:
 	
 	for difficulty_index in Manager.difficulties.size():
 		var difficulty_name : String = Manager.difficulties.get(difficulty_index)
-		if current_map.charts[difficulty_name] != null:
+		if difficulty_name in current_map.charts && current_map.charts[difficulty_name] != null:
 			var dictionary = build_tracks_for_file(current_map.charts[difficulty_name])
 			file_format.charts[difficulty_name] = dictionary
 		else:
